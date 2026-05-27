@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podcast Virtual Assistant | Launch &amp; Grow Your Podcast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep-plum: #2D1B4E;
+      --rich-purple: #5B3D8A;
+      --soft-lavender: #E8E0F0;
+      --warm-coral: #E8927C;
+      --golden-honey: #F5C26B;
+      --cream: #FBF9F7;
+      --charcoal: #2A2A2A;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Fraunces', serif;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--rich-purple), var(--warm-coral));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .package-card {
+      background: white;
+      border-radius: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .package-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(45, 27, 78, 0.12);
+    }
+    .featured-card {
+      background: linear-gradient(135deg, var(--deep-plum), var(--rich-purple));
+      color: white;
+    }
+    .retainer-bg {
+      background: linear-gradient(135deg, var(--soft-lavender) 0%, #F5F0FA 100%);
+    }
+  </style>
+<script src="https://cdn.moda.app/runtime-libs/tailwind-browser-4.1.13-index.global.min.js"></script><style data-moda-export-fonts="true">@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-thin.ttf") format("truetype"); font-style: normal; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-thinitalic.ttf") format("truetype"); font-style: italic; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-black.ttf") format("truetype"); font-style: normal; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-blackitalic.ttf") format("truetype"); font-style: italic; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--blackitalic.ttf") format("truetype"); font-style: italic; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--thin.ttf") format("truetype"); font-style: normal; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--thinitalic.ttf") format("truetype"); font-style: italic; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url("../fonts/fraunces-soft-wonk-opsz-wght--black.ttf") format("truetype"); font-style: normal; font-weight: 900; font-display: swap; }</style></head>
+<body class="antialiased">
+  
+  <!-- Hero Section -->
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#2D1B4E] via-[#5B3D8A] to-[#7B5BA8]"></div>
+    <div class="absolute inset-0 opacity-10">
+      <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <circle cx="80" cy="20" r="40" fill="white" opacity="0.1"></circle>
+        <circle cx="10" cy="80" r="30" fill="white" opacity="0.08"></circle>
+      </svg>
+    </div>
+    
+    <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-32 lg:py-40 text-center">
+      <p class="inline-block px-4 py-2 rounded-full bg-white/10 text-white/90 text-sm font-medium tracking-wide mb-6">Derek Heaven Online Services</p>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+        Launch Your Podcast<br>
+        <span class="text-[#F5C26B]">Without the Overwhelm</span>
+      </h1>
+      <p class="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10 leading-relaxed">
+        From idea to launch, I handle the strategy, setup, and systems so you can focus on creating content that connects.
+      </p>
+      <a href="#packages" class="inline-flex items-center gap-2 bg-[#E8927C] hover:bg-[#D6826C] text-white font-semibold px-8 py-4 rounded-full transition-colors text-lg">
+        View Packages
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Launch Packages Section -->
+  <section id="packages" class="py-20 md:py-28 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="text-[#5B3D8A] font-semibold tracking-wide uppercase text-sm mb-3">One-Time Projects</p>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-[#2D1B4E] mb-4">Launch Packages</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Choose the level of support that matches where you are in your podcasting journey.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 lg:gap-10">
+        
+        <!-- Package 1: Clarity Sprint -->
+        <div class="package-card p-8 lg:p-10 shadow-lg shadow-purple-900/5">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <p class="text-[#E8927C] font-semibold text-sm uppercase tracking-wide mb-2">Start Here</p>
+              <h3 class="text-2xl font-bold text-[#2D1B4E]">Podcast Clarity Sprint</h3>
+            </div>
+            <span class="text-3xl">✨</span>
+          </div>
+          
+          <p class="text-gray-600 mb-6 italic border-l-4 border-[#E8E0F0] pl-4">
+            "I have an idea, but I need to get it right before I start."
+          </p>
+          
+          <div class="bg-[#FBF9F7] rounded-xl p-5 mb-6">
+            <p class="font-semibold text-[#2D1B4E] mb-2">Outcome:</p>
+            <p class="text-gray-600 text-sm leading-relaxed">You walk away with a clear, strategic podcast idea that actually has direction, positioning and long-term potential.</p>
+          </div>
+          
+          <p class="font-semibold text-[#2D1B4E] mb-3">What's Included:</p>
+          <ul class="space-y-3 mb-8 text-gray-600">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#5B3D8A] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              Concept validation (is this worth doing?)
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#5B3D8A] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              Niche, audience &amp; positioning strategy
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#5B3D8A] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              Podcast name + description
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#5B3D8A] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              Cover art + intro/outro music
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#5B3D8A] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              Show structure &amp; format guidance
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#5B3D8A] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              Recording schedule planning
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#5B3D8A] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              Equipment + setup guidance
+            </li>
+          </ul>
+          
+          <div class="border-t border-gray-100 pt-6">
+            <div class="flex items-end justify-between mb-4">
+              <div>
+                <span class="text-4xl font-bold text-[#2D1B4E]">$450</span>
+              </div>
+            </div>
+            <div class="space-y-1 text-sm text-gray-500">
+              <p>📅 Standard: 10 business days</p>
+              <p>⚡ Priority: 5 business days (+$100)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Package 2: Setup System -->
+        <div class="package-card p-8 lg:p-10 shadow-lg shadow-purple-900/5">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <p class="text-[#E8927C] font-semibold text-sm uppercase tracking-wide mb-2">Ready to Build</p>
+              <h3 class="text-2xl font-bold text-[#2D1B4E]">Podcast Setup System</h3>
+            </div>
+            <span class="text-3xl">🎯</span>
+          </div>
+          
+          <p class="text-gray-600 mb-6 italic border-l-4 border-[#E8E0F0] pl-4">
+            "I'm ready to start, but I don't want to guess my way through it."
+          </p>
+          
+          <div class="bg-[#FBF9F7] rounded-xl p-5 mb-6">
+            <p class="font-semibold text-[#2D1B4E] mb-2">Outcome:</p>
+            <p class="text-gray-600 text-sm leading-relaxed">You're fully set up with a clear plan, content roadmap, and technical foundation. Ready to start recording confidently.</p>
+          </div>
+          
+          <p class="font-semibold text-[#2D1B4E] mb-3">What's Included:</p>
+          <ul class="space-y-3 mb-8 text-gray-600">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#5B3D8A] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span><strong class="text-[#2D1B4E]">Everything in Clarity Sprint</strong></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#E8927C] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Hosting platform selection + setup
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#E8927C] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              16 episode ideas (4 months of content)
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#E8927C] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Trailer script (Episode 0)
+            </li>
+          </ul>
+          
+          <div class="border-t border-gray-100 pt-6">
+            <div class="flex items-end justify-between mb-4">
+              <div>
+                <span class="text-4xl font-bold text-[#2D1B4E]">$700</span>
+              </div>
+            </div>
+            <div class="space-y-1 text-sm text-gray-500">
+              <p>📅 Standard: 15 business days</p>
+              <p>⚡ Priority: 8 business days (+$150)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Package 3: Launch Engine (Featured) -->
+        <div class="package-card featured-card p-8 lg:p-10 shadow-xl shadow-purple-900/20 relative">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+            <span class="bg-[#F5C26B] text-[#2D1B4E] text-sm font-bold px-4 py-1.5 rounded-full">Most Popular</span>
+          </div>
+          
+          <div class="flex items-start justify-between mb-6 mt-2">
+            <div>
+              <p class="text-[#F5C26B] font-semibold text-sm uppercase tracking-wide mb-2">Full Launch</p>
+              <h3 class="text-2xl font-bold">Podcast Launch Engine</h3>
+            </div>
+            <span class="text-3xl">🚀</span>
+          </div>
+          
+          <p class="text-white/80 mb-6 italic border-l-4 border-white/20 pl-4">
+            "I don't just want to start, I want to launch properly and look legit immediately."
+          </p>
+          
+          <div class="bg-white/10 rounded-xl p-5 mb-6">
+            <p class="font-semibold mb-2">Outcome:</p>
+            <p class="text-white/80 text-sm leading-relaxed">Your podcast is fully launched, live on all platforms, and positioned professionally from day one.</p>
+          </div>
+          
+          <p class="font-semibold mb-3">What's Included:</p>
+          <ul class="space-y-3 mb-8 text-white/90">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#F5C26B] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span><strong>Everything in Setup System</strong></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#F5C26B] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Trailer production (fully assembled)
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#F5C26B] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Website setup (hosting platform site)
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#F5C26B] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Editing: trailer + 3 full episodes
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#F5C26B] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Upload + distribution to all major platforms
+            </li>
+          </ul>
+          
+          <div class="border-t border-white/20 pt-6">
+            <div class="flex items-end justify-between mb-4">
+              <div>
+                <span class="text-4xl font-bold">$1,150</span>
+              </div>
+            </div>
+            <div class="space-y-1 text-sm text-white/70">
+              <p>📅 Standard: 20 business days</p>
+              <p>⚡ Priority: 12 business days (+$200)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Package 4: Interview Podcast System -->
+        <div class="package-card p-8 lg:p-10 shadow-lg shadow-purple-900/5 border-2 border-[#E8E0F0]">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <p class="text-[#E8927C] font-semibold text-sm uppercase tracking-wide mb-2">Complete System</p>
+              <h3 class="text-2xl font-bold text-[#2D1B4E]">Interview Podcast System</h3>
+            </div>
+            <span class="text-3xl">🎙️</span>
+          </div>
+          
+          <p class="text-gray-600 mb-6 italic border-l-4 border-[#E8E0F0] pl-4">
+            "I want to run an interview podcast without chaos, back-and-forth, or burnout."
+          </p>
+          
+          <div class="bg-[#FBF9F7] rounded-xl p-5 mb-6">
+            <p class="font-semibold text-[#2D1B4E] mb-2">Outcome:</p>
+            <p class="text-gray-600 text-sm leading-relaxed">You have a complete, repeatable guest system that makes running an interview podcast smooth and scalable.</p>
+          </div>
+          
+          <p class="font-semibold text-[#2D1B4E] mb-3">What's Included:</p>
+          <ul class="space-y-3 mb-8 text-gray-600">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#5B3D8A] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span><strong class="text-[#2D1B4E]">Everything in Launch Engine</strong></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#E8927C] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Guest booking platform setup
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#E8927C] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Outreach system (templates + workflows)
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#E8927C] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Guest preparation forms + process
+            </li>
+          </ul>
+          
+          <div class="border-t border-gray-100 pt-6">
+            <div class="flex items-end justify-between mb-4">
+              <div>
+                <span class="text-4xl font-bold text-[#2D1B4E]">$1,350</span>
+              </div>
+            </div>
+            <div class="space-y-1 text-sm text-gray-500">
+              <p>📅 Standard: 25 business days</p>
+              <p>⚡ Priority: 15 business days (+$350)</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Monthly Retainer Section -->
+  <section class="retainer-bg py-20 md:py-28 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="text-[#5B3D8A] font-semibold tracking-wide uppercase text-sm mb-3">Ongoing Support</p>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-[#2D1B4E] mb-4">The Monthly Hour Bank</h2>
+        <p class="text-lg text-gray-600">Flexible Retainer for Consistent Podcast Support</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl shadow-purple-900/8">
+        <div class="flex flex-col lg:flex-row gap-10">
+          
+          <div class="lg:w-1/2">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B3D8A] to-[#7B5BA8] flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="text-4xl font-bold text-[#2D1B4E]">$25<span class="text-xl font-normal text-gray-500">/hr</span></p>
+              </div>
+            </div>
+            
+            <div class="bg-[#FBF9F7] rounded-xl p-5 mb-6">
+              <p class="font-semibold text-[#2D1B4E] mb-2">Outcome:</p>
+              <p class="text-gray-600 leading-relaxed">You have consistent, priority support across your podcast—without managing another full hire.</p>
+            </div>
+            
+            <div class="space-y-4 text-gray-600">
+              <div class="flex items-start gap-3">
+                <span class="text-[#5B3D8A] font-bold">1.</span>
+                <p>Choose the number of hours you need each month</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-[#5B3D8A] font-bold">2.</span>
+                <p>Use them across any podcast-related tasks</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-[#5B3D8A] font-bold">3.</span>
+                <p>Once hours are used, work pauses until next cycle</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="lg:w-1/2">
+            <p class="font-semibold text-[#2D1B4E] mb-4">Tasks You Can Delegate:</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="flex items-center gap-2 bg-[#E8E0F0]/50 rounded-lg px-4 py-3">
+                <svg class="w-5 h-5 text-[#5B3D8A]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="text-sm">Titles &amp; Show Notes</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#E8E0F0]/50 rounded-lg px-4 py-3">
+                <svg class="w-5 h-5 text-[#5B3D8A]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="text-sm">Transcripts</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#E8E0F0]/50 rounded-lg px-4 py-3">
+                <svg class="w-5 h-5 text-[#5B3D8A]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="text-sm">SEO Blog Posts</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#E8E0F0]/50 rounded-lg px-4 py-3">
+                <svg class="w-5 h-5 text-[#5B3D8A]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="text-sm">Newsletters</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#E8E0F0]/50 rounded-lg px-4 py-3">
+                <svg class="w-5 h-5 text-[#5B3D8A]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="text-sm">Content Repurposing</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#E8E0F0]/50 rounded-lg px-4 py-3">
+                <svg class="w-5 h-5 text-[#5B3D8A]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="text-sm">Guest Coordination</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#E8E0F0]/50 rounded-lg px-4 py-3">
+                <svg class="w-5 h-5 text-[#5B3D8A]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="text-sm">Workflow &amp; Admin</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#E8E0F0]/50 rounded-lg px-4 py-3">
+                <svg class="w-5 h-5 text-[#5B3D8A]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="text-sm">Analytics &amp; Reporting</span>
+              </div>
+            </div>
+            
+            <p class="text-sm text-gray-500 mt-4 italic">LinkedIn, Shorts, Reels, TikTok—all covered under content repurposing.</p>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="bg-[#2D1B4E] py-20 md:py-24 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Launch Your Podcast?</h2>
+      <p class="text-lg text-white/80 mb-10 leading-relaxed">
+        Whether you're starting from scratch or need help scaling, I'll handle the details so you can focus on what matters—your message.
+      </p>
+      <a href="mailto:hello@example.com" class="inline-flex items-center gap-2 bg-[#F5C26B] hover:bg-[#E5B25B] text-[#2D1B4E] font-bold px-8 py-4 rounded-full transition-colors text-lg">
+        Let's Talk
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#1F132F] py-8 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <p class="text-white/50 text-sm">© 2025 Podcast VA Services. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+</body></html>
